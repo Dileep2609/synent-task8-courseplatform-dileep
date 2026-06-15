@@ -28,7 +28,10 @@ function AddCourse() {
     e.preventDefault();
 
     try {
-      await axios.post("http://localhost:5000/api/courses/add", course);
+      await axios.post(
+        "https://coursehub-backend-vg0e.onrender.com/api/courses/add",
+        course
+      );
 
       alert("Course Added Successfully");
 

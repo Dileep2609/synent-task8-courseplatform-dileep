@@ -13,6 +13,13 @@ function Courses() {
   const user = JSON.parse(localStorage.getItem("user"));
 
   useEffect(() => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      navigate("/login");
+      return;
+    }
+
     fetchCourses();
   }, []);
 
@@ -20,7 +27,9 @@ function Courses() {
     try {
       setLoading(true);
 
-      const res = await axios.get("http://localhost:5000/api/courses");
+      const res = await axios.get(
+        "https://coursehub-backend-vg0e.onrender.com/api/courses"
+      );
 
       setCourses(res.data);
     } catch (error) {
@@ -34,7 +43,7 @@ function Courses() {
   const logout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
-    window.location.href = "/";
+    navigate("/");
   };
 
   const filteredCourses = courses.filter((course) => {
@@ -48,24 +57,34 @@ function Courses() {
   });
 
   if (loading) {
-    return <div className="loader">Loading Courses...</div>;
+    return (
+      <div className="loader">
+        <h2>Loading Courses...</h2>
+      </div>
+    );
   }
 
   return (
     <div className="page">
-      {/* Welcome Section */}
-      <div className="welcome-box">
-        <h1>Welcome {user?.name || "Student"} 👋</h1>
+      {/* Hero Section */}
+      <div className="hero-section">
+        <h1>Welcome Back, {user?.name || "Student"} 👋</h1>
 
-        <p>Continue your learning journey with CourseHub.</p>
+        <p>
+          Upgrade your skills with industry-ready courses, real-world projects
+          and expert mentorship.
+        </p>
       </div>
 
-      {/* Top Bar */}
+      {/* Header */}
       <div className="top-bar">
-        <h1>Available Courses</h1>
+        <h1>Explore Courses</h1>
 
         <div className="top-buttons">
-          <button className="small-btn" onClick={() => navigate("/mycourses")}>
+          <button
+            className="primary-btn"
+            onClick={() => navigate("/mycourses")}
+          >
             My Courses
           </button>
 
@@ -75,7 +94,7 @@ function Courses() {
         </div>
       </div>
 
-      {/* Dashboard Stats */}
+      {/* Dashboard */}
       <div className="dashboard-stats">
         <div className="stat-card">
           <h2>{courses.length}</h2>
@@ -84,33 +103,43 @@ function Courses() {
 
         <div className="stat-card">
           <h2>5000+</h2>
-          <p>Students</p>
+          <p>Active Students</p>
         </div>
 
         <div className="stat-card">
-          <h2>4.9 ★</h2>
+          <h2>4.9 ⭐</h2>
           <p>Average Rating</p>
+        </div>
+
+        <div className="stat-card">
+          <h2>100%</h2>
+          <p>Placement Support</p>
         </div>
       </div>
 
       {/* Search */}
-      <input
-        type="text"
-        placeholder="Search Courses..."
-        className="search-bar"
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-      />
+      <div className="search-section">
+        <input
+          type="text"
+          placeholder="Search courses..."
+          className="search-bar"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
 
-      {/* Category Filter */}
-      <div className="filter-bar">
-        <select value={category} onChange={(e) => setCategory(e.target.value)}>
+        <select
+          className="filter-select"
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+        >
           <option>All</option>
           <option>Programming</option>
-          <option>Web Development</option>
-          <option>AI & ML</option>
-          <option>Cloud Computing</option>
-          <option>Cyber Security</option>
+          <option>Frontend</option>
+          <option>AI</option>
+          <option>Cloud</option>
+          <option>Security</option>
+          <option>DevOps</option>
+          <option>Mobile</option>
         </select>
       </div>
 
@@ -129,37 +158,32 @@ function Courses() {
 
               <div className="meta">
                 <span>⭐ {course.rating}</span>
+                <span>👨‍🎓 {course.students}</span>
+              </div>
 
+              <div className="meta">
                 <span>👨‍🏫 {course.instructor}</span>
               </div>
 
               <div className="meta">
                 <span>⏱ {course.duration}</span>
-
-                <span>👨‍🎓 {course.students}</span>
               </div>
 
-              <h2>₹{course.price}</h2>
+              <h2 className="price">₹{course.price}</h2>
 
-              <div
-                style={{
-                  display: "flex",
-                  gap: "10px",
-                  padding: "10px",
-                }}
-              >
+              <div className="card-buttons">
                 <button
-                  className="small-btn"
+                  className="details-btn"
                   onClick={() => navigate(`/course/${course._id}`)}
                 >
                   View Details
                 </button>
 
                 <button
-                  className="small-btn"
+                  className="enroll-btn"
                   onClick={() => navigate(`/enroll/${course._id}`)}
                 >
-                  Enroll
+                  Enroll Now
                 </button>
               </div>
             </div>
@@ -167,7 +191,7 @@ function Courses() {
         ) : (
           <div className="no-results">
             <h2>No Courses Found</h2>
-            <p>Try a different search keyword.</p>
+            <p>Try another keyword or category.</p>
           </div>
         )}
       </div>

@@ -18,21 +18,19 @@ function Landing() {
           </span>
 
           <h1>
-            Learn Skills That Build
-            <span className="highlight"> Successful Careers</span>
+            Learn Today.
+            <span className="highlight"> Lead Tomorrow.</span>
           </h1>
 
           <p>
-            Master Full Stack Development, Java, Python, AI, Cloud Computing,
-            and Cyber Security through industry-level projects and expert
-            mentorship.
+            Unlock your potential with industry-focused courses designed by
+            experts. Learn Full Stack Development, Java, Python, AI, Cloud
+            Computing, Cyber Security and more through hands-on projects,
+            real-world case studies and career-focused learning paths.
           </p>
 
           <div className="hero-buttons">
-            <button
-              className="explore-btn"
-              onClick={() => navigate("/courses")}
-            >
+            <button className="explore-btn" onClick={() => navigate("/login")}>
               Explore Courses
             </button>
 
@@ -69,17 +67,64 @@ function Landing() {
         </div>
       </section>
 
-      {/* Featured Categories */}
+      {/* Popular Categories */}
       <section className="categories">
         <h2>Popular Categories</h2>
 
         <div className="category-grid">
-          <div className="category-card">💻 Web Development</div>
+          <div className="category-card">💻 Full Stack Development</div>
+
           <div className="category-card">☕ Java Programming</div>
+
           <div className="category-card">🐍 Python Development</div>
+
+          <div className="category-card">⚛️ React Development</div>
+
           <div className="category-card">🤖 AI & Machine Learning</div>
+
           <div className="category-card">☁️ Cloud Computing</div>
+
           <div className="category-card">🔐 Cyber Security</div>
+
+          <div className="category-card">📊 Data Structures & Algorithms</div>
+        </div>
+      </section>
+
+      {/* Why Choose Us */}
+      <section className="categories">
+        <h2>Why Choose CourseHub?</h2>
+
+        <div className="category-grid">
+          <div className="category-card">📚 Industry-Oriented Courses</div>
+
+          <div className="category-card">🎯 Project-Based Learning</div>
+
+          <div className="category-card">👨‍🏫 Expert Mentorship</div>
+
+          <div className="category-card">💼 Career Guidance</div>
+
+          <div className="category-card">📈 Placement Assistance</div>
+
+          <div className="category-card">🏆 Certification Programs</div>
+        </div>
+      </section>
+
+      {/* Learning Benefits */}
+      <section className="categories">
+        <h2>What You'll Get</h2>
+
+        <div className="category-grid">
+          <div className="category-card">📝 Real World Projects</div>
+
+          <div className="category-card">🎥 Video Based Learning</div>
+
+          <div className="category-card">📂 Downloadable Resources</div>
+
+          <div className="category-card">📜 Course Completion Certificate</div>
+
+          <div className="category-card">💬 Community Support</div>
+
+          <div className="category-card">🚀 Career Growth Opportunities</div>
         </div>
       </section>
 

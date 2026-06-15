@@ -6,6 +6,7 @@ function Register() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
@@ -14,23 +15,29 @@ function Register() {
     e.preventDefault();
 
     if (!name || !email || !password) {
-      return alert("Please fill all fields");
+      alert("Please fill all fields");
+      return;
     }
 
     if (password.length < 6) {
-      return alert("Password must be at least 6 characters");
+      alert("Password must be at least 6 characters");
+      return;
     }
 
     try {
       setLoading(true);
 
-      await axios.post("http://localhost:5000/api/auth/register", {
-        name,
-        email,
-        password,
-      });
+      await axios.post(
+        "https://coursehub-backend-vg0e.onrender.com/api/auth/register",
+        {
+          name,
+          email,
+          password,
+        }
+      );
 
-      alert("Registration Successful");
+      alert("Registration Successful 🎉");
+
       navigate("/login");
     } catch (err) {
       alert(err.response?.data?.message || "Registration Failed");
@@ -44,34 +51,61 @@ function Register() {
       <form className="auth-card" onSubmit={handleSubmit}>
         <h2>Create Account 🚀</h2>
 
+        <p
+          style={{
+            textAlign: "center",
+            marginBottom: "20px",
+            color: "#cbd5e1",
+          }}
+        >
+          Start your learning journey with CourseHub
+        </p>
+
         <input
           type="text"
-          placeholder="Full Name"
+          placeholder="Enter Full Name"
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
 
         <input
           type="email"
-          placeholder="Email Address"
+          placeholder="Enter Email Address"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
 
-        <input
-          type="password"
-          placeholder="Create Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
+        <div style={{ position: "relative" }}>
+          <input
+            type={showPassword ? "text" : "password"}
+            placeholder="Create Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
 
-        <button type="submit">
-          {loading ? "Creating Account..." : "Register"}
+          <span
+            onClick={() => setShowPassword(!showPassword)}
+            style={{
+              position: "absolute",
+              right: "15px",
+              top: "50%",
+              transform: "translateY(-50%)",
+              cursor: "pointer",
+              color: "#0ea5e9",
+              fontWeight: "600",
+            }}
+          >
+            {showPassword ? "Hide" : "Show"}
+          </span>
+        </div>
+
+        <button type="submit" disabled={loading}>
+          {loading ? "Creating Account..." : "Create Account"}
         </button>
 
         <p>
           Already have an account?
-          <Link to="/login"> Login</Link>
+          <Link to="/login"> Login Now</Link>
         </p>
       </form>
     </div>

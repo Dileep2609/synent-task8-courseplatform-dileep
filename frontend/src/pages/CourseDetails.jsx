@@ -14,7 +14,9 @@ function CourseDetails() {
 
   const fetchCourse = async () => {
     try {
-      const res = await axios.get(`http://localhost:5000/api/courses/${id}`);
+      const res = await axios.get(
+        `https://coursehub-backend-vg0e.onrender.com/api/courses/${id}`
+      );
 
       setCourse(res.data);
     } catch (error) {
