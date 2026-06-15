@@ -221,11 +221,7 @@ npm run dev
 
 ### Frontend Deployment
 
-Add your deployment URL here:
-
-```text
-https://your-live-demo-link.vercel.app
-```
+https://synent-task8-courseplatform-dileep-iota.vercel.app/
 
 ---
 
@@ -233,11 +229,7 @@ https://your-live-demo-link.vercel.app
 
 ### YouTube Video
 
-Add your YouTube demo link here:
-
-```text
-https://youtube.com/your-video-link
-```
+https://youtu.be/ISnAWOCZ_jE
 
 ---
 
